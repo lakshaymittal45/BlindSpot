@@ -1,0 +1,30 @@
+﻿services:
+  lab:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+    environment:
+      DATABASE_URL: postgresql://blindspot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db/blindspot
+      REDIS_URL: redis://cache:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    volumes: ["sessions:/store"]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: blindspot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U blindspot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  cache:
+    image: redis:7-alpine
+volumes:
+  sessions:
+  pgdata:
+

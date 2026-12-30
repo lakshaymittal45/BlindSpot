@@ -1,0 +1,11 @@
+.venv
+frontend/node_modules
+**/__pycache__
+*.zip
+*.sqlite*
+data/*.onnx
+data/*tokenizer*
+document
+.git
+.env
+

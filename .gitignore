@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+*.log
+*.sqlite*
+.env
+data/*.onnx
+data/*tokenizer.json
+
